@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{FB99CB2F-DE20-49E3-9BAF-3D83D9A23942}</ProjectGuid>
+    <ProjectName>SF6Analyzer</ProjectName>
+    <Keyword>Win32Proj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration"><PlatformToolset>v145</PlatformToolset><ConfigurationType>Utility</ConfigurationType></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <IntDir>$(ProjectDir)..\out\obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <OutDir>$(ProjectDir)..\out\$(Configuration)\</OutDir>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\README.md" />
+    <None Include="..\reframework\autorun\SF6Analyzer\BattleReader.lua" />
+    <None Include="..\reframework\autorun\SF6Analyzer\Career.lua" />
+    <None Include="..\reframework\autorun\SF6Analyzer\Combat.lua" />
+    <None Include="..\reframework\autorun\SF6Analyzer\History.lua" />
+    <None Include="..\reframework\autorun\SF6Analyzer\Lifetime.lua" />
+    <None Include="..\reframework\autorun\SF6Analyzer\MenuProbe.lua" />
+    <None Include="..\reframework\autorun\SF6Analyzer\Monitor.lua" />
+    <None Include="..\reframework\autorun\SF6Analyzer\Overlay.lua" />
+    <None Include="..\reframework\autorun\SF6Analyzer\Session.lua" />
+    <None Include="..\reframework\autorun\SF6Analyzer\Trends.lua" />
+    <None Include="..\reframework\autorun\SF6Analyzer\Versus.lua" />
+    <None Include="..\reframework\autorun\SF6Analyzer.lua" />
+    <None Include="..\reframework\fonts\BarlowCondensed-ExtraBoldItalic.ttf" />
+    <None Include="..\reframework\fonts\OFL.txt" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="AnalyzerBuild" AfterTargets="Build">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\tools\build.ps1&quot; check" />
+  </Target>
+</Project>

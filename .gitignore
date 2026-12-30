@@ -1,0 +1,17 @@
+# Release archives and build output
+*.zip
+/out/
+
+# Local dependencies and Python caches
+/.test-deps/
+__pycache__/
+*.py[cod]
+
+# Visual Studio
+/.vs/
+*.vcxproj.user
+/vs/x64/
+
+# Local game data and backups
+/reframework/data/
+*.bak
